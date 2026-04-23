@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<div id="loadingOverlay">
+    <div class="spinner-border text-primary mb-3" role="status"></div>
+    <h3 class="fw-bold text-dark">Initializing AI Core...</h3>
+    <p id="loadingText" class="text-secondary fs-5">Preprocessing medical scan...</p>
+</div>
+
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">AI Cancer Prediction System</h1>
+        <p class="lead text-light opacity-75">Upload medical imaging to generate an instant, AI-assisted oncology assessment.</p>
+    </div>
+</div>
+<div class="container mb-5">
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <div class="alert alert-danger text-center shadow-sm mx-auto mb-4" style="max-width: 600px;">
+            <i class="fw-bold">Error:</i> <%= errorMessage %>
+        </div>
+    <% } %>
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card upload-card p-5">
+                <h4 class="card-title text-center mb-4 fw-bold">New Diagnostic Scan</h4>
+                <form id="uploadForm" action="/predict" method="POST" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="scanType" class="form-label fw-semibold text-secondary">Imaging Modality</label>
+                        <select class="form-select form-select-lg" id="scanType" name="scanType" required>
+                            <option value="" disabled selected>Select cancer screening type...</option>
+                            <option value="lung">Chest X-Ray (Lung Cancer)</option>
+                            <option value="brain">Brain MRI (Brain Tumor/Glioma)</option>
+                            <option value="breast">Mammogram (Breast Cancer)</option>
+                            <option value="skin">Dermoscopy (Skin Cancer/Melanoma)</option>
+                        </select>
+                    </div>
+                    <div class="mb-5">
+                        <label for="scanImage" class="form-label fw-semibold text-secondary">Upload Scan (DICOM converted to Image)</label>
+                        <input class="form-control form-control-lg bg-light" type="file" id="scanImage" name="scanImage" accept=".jpg, .jpeg, .png" required>
+                        <div class="form-text mt-2">Supported formats: JPG, PNG. High resolution recommended.</div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold py-3 shadow-sm">
+                            Run AI Diagnostics
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>
